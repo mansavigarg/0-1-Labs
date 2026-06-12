@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-heading: "Outfit", system-ui, sans-serif;
+}
+
+:root {
+  --bg-primary: #f4f3ec;
+  --bg-secondary: #eae9e0;
+  --text-title: #2d2c2a;
+  --text-primary: #3d3c39;
+  --text-secondary: #706e68;
+  --border-primary: #e2e1d7;
+  --accent-color: #3b7a57;
+  --tick-color: #dcdbd0;
+  --tick-color-active: #3d3c39;
+  --pill-bg: rgba(0, 0, 0, 0.04);
+  --pill-border: rgba(0, 0, 0, 0.08);
+  --pill-hover-bg: rgba(0, 0, 0, 0.08);
+  --pill-active-bg: rgba(0, 0, 0, 0.1);
+  --selection-color: rgba(59, 122, 87, 0.15);
+  --card-shadow: rgba(0, 0, 0, 0.04) 0px 8px 24px;
+}
+
+.dark {
+  --bg-primary: #121c17;
+  --bg-secondary: #1a2a22;
+  --text-title: #9bf0c9;
+  --text-primary: #a7f3d0;
+  --text-secondary: #608d75;
+  --border-primary: #1c3327;
+  --accent-color: #9bf0c9;
+  --tick-color: #1d3328;
+  --tick-color-active: #9bf0c9;
+  --pill-bg: rgba(155, 240, 201, 0.06);
+  --pill-border: rgba(155, 240, 201, 0.12);
+  --pill-hover-bg: rgba(155, 240, 201, 0.12);
+  --pill-active-bg: rgba(155, 240, 201, 0.2);
+  --selection-color: rgba(155, 240, 201, 0.2);
+  --card-shadow: rgba(0, 0, 0, 0.3) 0px 8px 24px;
+}
+
+::selection {
+  background-color: var(--selection-color);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Custom classes for the design */
+.text-title {
+  color: var(--text-title);
+}
+.text-primary {
+  color: var(--text-primary);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+.border-primary {
+  border-color: var(--border-primary);
+}
+
+/* Floating custom star animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-sparkle-1 {
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+.animate-sparkle-2 {
+  animation: sparkle 5s ease-in-out infinite 1.5s;
+}
+
+.custom-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--border-primary) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-primary) 1px, transparent 1px);
+}
