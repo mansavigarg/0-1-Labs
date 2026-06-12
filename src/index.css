@@ -1,8 +1,36 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Acorn';
+  src: url('/fonts/acorn.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+
 @theme {
   --font-sans: "Outfit", system-ui, sans-serif;
-  --font-heading: "Outfit", system-ui, sans-serif;
+  --font-heading: "Acorn", serif;
+}
+
+@property --bg-grad-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f3ec;
+}
+@property --bg-grad-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e6f7ef;
+}
+@property --bg-grad-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fcf4ec;
+}
+@property --bg-grad-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f6f0fc;
 }
 
 :root {
@@ -21,6 +49,10 @@
   --pill-active-bg: rgba(0, 0, 0, 0.1);
   --selection-color: rgba(59, 122, 87, 0.15);
   --card-shadow: rgba(0, 0, 0, 0.04) 0px 8px 24px;
+  --bg-grad-1: #f4f3ec;
+  --bg-grad-2: #e6f7ef;
+  --bg-grad-3: #fcf4ec;
+  --bg-grad-4: #f6f0fc;
 }
 
 .dark {
@@ -39,6 +71,10 @@
   --pill-active-bg: rgba(155, 240, 201, 0.2);
   --selection-color: rgba(155, 240, 201, 0.2);
   --card-shadow: rgba(0, 0, 0, 0.3) 0px 8px 24px;
+  --bg-grad-1: #121c17;
+  --bg-grad-2: #17281f;
+  --bg-grad-3: #261e15;
+  --bg-grad-4: #132526;
 }
 
 ::selection {
@@ -47,14 +83,18 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
+  background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+  background-size: 400% 400%;
+  animation: gradient-bg 45s ease infinite;
   color: var(--text-primary);
-  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: --bg-grad-1 1s ease, --bg-grad-2 1s ease, --bg-grad-3 1s ease, --bg-grad-4 1s ease, color 0.5s ease, border-color 0.5s ease;
   min-height: 100vh;
   margin: 0;
   padding: 0;
+}
+
+h1, h2, h3, .text-title {
+  font-family: var(--font-heading);
 }
 
 /* Custom scrollbar for premium feel */
@@ -121,4 +161,11 @@ body {
   background-image: 
     linear-gradient(to right, var(--border-primary) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border-primary) 1px, transparent 1px);
+}
+
+/* Moving gradient animation */
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
